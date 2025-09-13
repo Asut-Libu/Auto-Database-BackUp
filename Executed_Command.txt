@@ -1,0 +1,141 @@
+    1  sudo apt update && sudo apt upgrade -y
+    2  nano nano /home/libu/ASUTOSH_NAYAK_TRIDENT.json
+    3  kls
+    4  ls
+    5  ls /home/libu
+    6  mongoimport --db testdb --collection students --file /home/libu/ASUTOSH_NAYAK_TRIDENT.json --jsonArray
+    7  use testdb
+    8  db.students.find().pretty()
+    9  use testdb
+   10  mongos
+   11  mongosh
+   12  mongod --version
+   13  uname -a
+   14  mongosh
+   15  python3 -c "import ssl; print(ssl.OPENSSL_VERSION)"
+   16  aws configure list
+   17  export PYTHONHTTPSVERIFY=0
+   18  export AWS_CA_BUNDLE=""
+   19  aws s3 cp /home/libu/backups/testdb-$ts.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+   20  ts=$(date +%F_%H-%M)
+   21  echo $ts
+   22  ts=$(date +%F_%H-%M)
+   23  echo $ts  # This should show something like 2025-09-13_07-09
+   24  ts=$(date +%F_%H-%M)
+   25  echo $ts  # This should show something like 2025-09-13_07-09
+   26  ls -la /home/libu/backups/testdb-*
+   27  export PYTHONHTTPSVERIFY=0
+   28  export AWS_CA_BUNDLE=""
+   29  aws s3 cp /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+   30  export PYTHONHTTPSVERIFY=0
+   31  export AWS_CA_BUNDLE=""
+   32  ts=$(date +%F_%H-%M)
+   33  aws s3 cp /home/libu/backups/testdb-$ts.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+   34  export PYTHONHTTPSVERIFY=0
+   35  export AWS_CA_BUNDLE=""
+   36  aws s3 cp /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+   37  export PYTHONHTTPSVERIFY=0
+   38  export AWS_CA_BUNDLE=""
+   39  export CURL_CA_BUNDLE=""
+   40  export SSL_CERT_FILE=""
+   41  aws s3 cp /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl   --cli-read-timeout 0
+   42  python3 -c "
+   43  import ssl
+   44  ssl._create_default_https_context = ssl._create_unverified_context
+   45  " && aws s3 cp /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+   46  sudo apt install s3cmd
+   47  s3cmd --configure
+   48  s3cmd put /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/ --no-check-certificate
+   49  nano ~/.s3cfg
+   50  s3cmd put /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/
+   51  nano ~/.s3cfg
+   52  s3cmd put /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/
+   53  s3cmd ls s3://my-backups/
+   54  nano ~/.s3cfg
+   55  s3cmd ls s3://my-backups/
+   56  export PYTHONHTTPSVERIFY=0
+   57  export AWS_CA_BUNDLE=""
+   58  ts=$(date +%F_%H-%M)
+   59  aws s3 cp /home/libu/backups/testdb-2025-09-13_07-09.tar.gz s3://my-backups/   --endpoint-url=http://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+   60  curl https://rclone.org/install.sh | sudo bash
+   61  sudo apt update
+   62  sudo apt install rclone
+   63  rclone config
+   64  rclone copy /home/libu/backups/testdb-2025-09-13_07-09.tar.gz r2:my-backups/
+   65  rclone copy /home/libu/backups/testdb-2025-09-13_07-09.tar.gz r2:my-backups/ --no-check-certificate
+   66  rclone config
+   67  rclone copy /home/libu/backups/testdb-2025-09-13_07-09.tar.gz r2:my-backups/
+   68  ls
+   69  aws s3 cp /home/libu/backups s3://my-backups/ --recursive --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+   70  sudo systemctl status mongod
+   71  ls
+   72  corntab -e
+   73  crontab -e
+   74  0 */12 * * * mongodump --db=testdb --out=/home/libu/backups/$(date +\%F_\%H-%M) && aws s3 cp /home/libu/backups/ s3://my-backups/ --recursive --endpoint-url=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+   75  aws s3 cp /home/libu/backups s3://my-backups/ --recursive --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+   76  sudo apt install -y mongodb
+   77  # Import MongoDB public GPG key
+   78  wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
+   79  # Add MongoDB repository for Ubuntu 20.04
+   80  echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
+   81  # Update and install MongoDB
+   82  sudo apt update
+   83  sudo apt install -y mongodb-org
+   84  wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.16_amd64.deb
+   85  sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.16_amd64.deb
+   86  wget http://security.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.23_amd64.deb
+   87  sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.23_amd64.deb
+   88  wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.24_amd64.deb && sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.24_amd64.deb
+   89  sudo apt update
+   90  sudo apt install -y mongodb-org
+   91  sudo systemctl status mongodb
+   92  sudo systemctl start mongod
+   93  sudo systemctl enable mongod
+   94  sudo systemctl status  mongod
+   95  mongosh
+   96  mongodump --db=testdb --out=/home/$USER/backups
+   97  sudo apt install awscli -y
+   98  aws configure
+   99  aws s3 cp /home/libu/backups s3://my-backups/ --recursive --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  100  touch test.txt
+  101  aws s3 cp test.txt s3://my-backups/ --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  102  aws s3 cp /home/libu/backups s3://my-backups/ --recursive --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  103  tar -czf /home/libu/backups/testdb-$(date +%F_%H-%M).tar.gz -C /home/libu/backups testdb
+  104  aws s3 cp /home/libu/backups/testdb-$(date +%F_%H-%M).tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  105  ts=$(date +%F_%H-%M)
+  106  tar -czf /home/libu/backups/testdb-$ts.tar.gz -C /home/libu/backups testdb
+  107  aws s3 cp /home/libu/backups/testdb-$ts.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  108  sudo apt remove awscli -y
+  109  curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+  110  unzip awscliv2.zip
+  111  sudo ./aws/install
+  112  aws ---version
+  113  aws --version
+  114  sudo apt update
+  115  sudo apt install unzip -y
+  116  unzip awscliv2.zip
+  117  sudo ./aws/install
+  118  aws --version
+  119  echo 'export PATH=/usr/local/bin:$PATH' >> ~/.bashrc
+  120  source ~/.bashrc
+  121  aws --version
+  122  aws s3 cp /home/libu/backups s3://my-backups/ --recursive --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  123  aws --version
+  124  ts=$(date +%F_%H-%M)
+  125  tar -czf /home/libu/backups/testdb-$ts.tar.gz -C /home/libu/backups testdb
+  126  aws s3 cp /home/libu/backups/testdb-$ts.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  127  aws configure
+  128  aws s3 ls s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  129  aws s3 ls s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+  130  ts=$(date +%F_%H-%M)
+  131  tar -czf /home/libu/backups/testdb-$ts.tar.gz -C /home/libu/backups testdb
+  132  aws s3 cp /home/libu/backups/testdb-$ts.tar.gz s3://my-backups/   --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com   --no-verify-ssl
+  133  curl -I https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  134  aws s3 cp /home/libu/backups/testdb-$ts.tar.gz s3://my-backups/   --endpoint-url=http://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  135  curl -I --tls-max 1.3 --tlsv1.2 https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  136  aws configure list
+  137  ls
+  138  mongosh
+  139  aws s3 cp /home/libu/ASUTOSH_NAYAK_TRIDENT.json s3://my-backups/ --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
+  140  ls
+  141  aws s3 cp /home/libu/ASUTOSH_NAYAK_TRIDENT.json s3://my-backups/ --endpoint-url=https://d3098de57318dc43bf12aa15611613e9.r2.cloudflarestorage.com
